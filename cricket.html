@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cricket</title>
+    <style>
+      body {
+        text-align: center;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Cricket Playing Ground</h1>
+    <button class="Game" onclick="Winner('Bat')" style="border: none">
+      <img src="bat.jpeg" alt="Bat" style="height: 50px" /></button
+    >&nbsp;&nbsp;
+    <button class="Game" onclick="Winner('Ball')" style="border: none">
+      <img src="ball.jpeg" alt="Ball" style="height: 50px" /></button
+    >&nbsp;&nbsp;
+    <button class="Game" onclick="Winner('Stump')" style="border: none">
+      <img src="stump.jpeg" alt="Stump" style="height: 50px" />
+    </button>
+
+    <div id="user"></div>
+    <div id="computer"></div>
+    <div id="result"></div>
+    <div id="score"></div>
+    <br />
+    <button onclick="reset()">Start from begining</button>
+  </body>
+
+  <script>
+    let score = {
+      win: 0,
+      lose: 0,
+      tie: 0,
+    };
+
+    let Computer;
+    let result;
+    let User;
+
+    showResult(User);
+
+    function Winner(UserC) {
+      Computer = ComputerChoice();
+      if (UserC == "Bat") {
+        if (Computer == "Bat") {
+          result = "Its ties";
+          score.tie += 1;
+        } else if (Computer == "Ball") {
+          result = "User Win";
+          score.win += 1;
+        } else {
+          result = "Computer Win";
+          score.lose += 1;
+        }
+      } else if (UserC == "Ball") {
+        if (Computer == "Ball") {
+          result = "Its ties";
+          score.tie += 1;
+        } else if (Computer == "Stump") {
+          result = "User Win";
+          score.win += 1;
+        } else {
+          result = "Computer Win";
+          score.lose += 1;
+        }
+      } else {
+        if (Computer == "Stump") {
+          result = "Its ties";
+          score.tie += 1;
+        } else if (Computer == "Bat") {
+          result = "User Win";
+          score.win += 1;
+        } else {
+          result = "Computer Win";
+          score.lose += 1;
+        }
+      }
+
+      localStorage.setItem("score", JSON.stringify(score));
+      showResult(UserC);
+    }
+
+    score = JSON.parse(localStorage.getItem("score"));
+
+    function showResult(UserC) {
+      document.getElementById("user").innerHTML = `User Choice: ${UserC}`;
+
+      document.getElementById("computer").innerHTML =
+        `Computer Choice: ${Computer}`;
+
+      document.getElementById("result").innerHTML = `Result: ${result}`;
+
+      document.getElementById("score").innerHTML =
+        `Win:${score.win} Lose: ${score.lose} Tie: ${score.tie}`;
+    }
+
+    function reset() {
+      score = {
+        win: 0,
+        lose: 0,
+        tie: 0,
+      };
+      localStorage.setItem("score", JSON.stringify(score));
+      score = JSON.parse(localStorage.getItem("score"));
+      document.getElementById("score").innerHTML =
+        `Win:${score.win} Lose: ${score.lose} Tie: ${score.tie}`;
+    }
+
+    function ComputerChoice() {
+      let random = Math.random() * 3;
+      if (random <= 1) {
+        return "Bat";
+      } else if (random <= 2) {
+        return "Ball";
+      } else {
+        return "Stump";
+      }
+    }
+  </script>
+</html>
